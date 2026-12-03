@@ -18,6 +18,7 @@
   - [Complete Example](#complete-example)
   - [Front Matter](#front-matter)
     - [Posts](#posts)
+    - [Taxonomies](#taxonomies)
 
 ## About Hugo Configurations
 
@@ -356,9 +357,9 @@ These are the front matter variables used by `hugo-coder` theme.
 | Name             | Type   | Required | Description                                        | Default | Example                                                                         |
 | ---------------- | ------ | -------- | -------------------------------------------------- | ------- | ------------------------------------------------------------------------------- |
 | tags             | list   | No       | Add tag(s) to this post.                           |         | `["Hugo", "Go"]`                                                                |
-| categories       | list   | No       | Add categorie(s) to this post.                     |         | `["Hugo", "Go"]`                                                                |
-| series           | list   | No       | Add series to this post (used by OpenGraph).       |         | `["Theme Demo"]`                                                                |
-| author           | list   | No       | Add author to this post.                           |         | `["John Doe"]`                                                                  |
+| categories       | list   | No       | Add categories to this post.                       |         | `["Hugo", "Go"]`                                                                |
+| series           | list   | No       | Add this post to a series.                         |         | `["Theme Demo"]`                                                                |
+| authors          | list   | No       | Add author(s) to this post.                        |         | `["John Doe"]`                                                                  |
 | externalLink     | string | No       | Link to an external post.                          |         | `"https://github.com/luizdepra/hugo-coder/wiki"`                                |
 | featuredImage    | string | No       | Link/path to add an image below post metadata.     |         | `"https://github.com/luizdepra/hugo-coder/blob/master/images/screenshot.png"`   |
 | math             | bool   | No       | If true, MathJax is enabled only for this post.    | `false` | `true` or `false`                                                               |
@@ -367,3 +368,38 @@ These are the front matter variables used by `hugo-coder` theme.
 | canonicalUrl     | string | No       | Link to override <link rel="canonical"/> in <head> | `false` | `"https://my-company.com/blog/my-blog-post-that-I-repost-without-hurtiong-seo"` |
 
 > "tags", "categories", "series" and "authors" are taxonomies defined in the `hugo.toml` file.
+
+### Taxonomies
+
+The theme uses four taxonomies. Declare them under `[taxonomies]` in your `hugo.toml`, as in the [Complete Example](#complete-example). A `[taxonomies]` block replaces Hugo's defaults (`tags` and `categories`), so list all four.
+
+* **tags** are keywords or small topics about a post. Example: `Python`, `Rust`, `Singleton Pattern`.
+* **categories** are broader topics or genres. Example: `Programming Languages`, `Design Patterns`.
+* **series** group related posts. For example, three posts about building microservices with Go can share the series `Microservices made with Go`.
+* **authors** are the authors of a post.
+
+Authors, categories and tags are shown in the post header, each linking to a page that lists all posts with that term (for example `/tags/python/`).
+
+Posts in the same series get a "See also in" list, followed by the series name, at the bottom of the post, with links to the other posts in that series. The list is only shown when the series has more than one post, and its length is set by the `maxSeeAlsoItems` parameter (default `5`).
+
+`series` is not one of Hugo's default taxonomies, so declare `series = "series"` under `[taxonomies]`; without it the "See also in" list does not work.
+
+```toml
++++
+title = "Building a microservice with Go"
+tags = ["Go", "Microservices"]
+categories = ["Programming Languages"]
+series = ["Microservices made with Go"]
+authors = ["John Doe"]
++++
+```
+
+To add a description to a term page, create `content/<taxonomy>/<term>/_index.md`. Its body is shown at the top of the term page. For example, `content/series/microservices-made-with-go/_index.md`:
+
+```markdown
++++
+title = "Microservices made with Go"
++++
+
+A step by step guide to building microservices with Go.
+```
