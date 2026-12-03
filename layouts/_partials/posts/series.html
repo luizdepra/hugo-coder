@@ -1,5 +1,5 @@
 {{ $currentPageUrl := .RelPermalink }}
-{{ if .Params.series }}
+{{ if and .Params.series $.Site.Taxonomies.series }}
 <section class="see-also">
   {{ range .Params.series }}
     {{/* Hugo's taxonomy map key is the lowercased term (see Taxonomy.Get), not the
