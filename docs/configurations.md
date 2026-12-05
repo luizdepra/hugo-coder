@@ -190,6 +190,10 @@ An example:
   url = "https://twitter.com/johndoe/"
 ```
 
+For Matrix, use the social icon class `fa-matrix-org` (for example, `fa-brands fa-matrix-org fa-2x`).
+The theme renders the [Font Awesome Matrix SVG](https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/matrix.svg), Copyright 2026 Fonticons, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The icon uses a trademark of [The Matrix.org Foundation](https://matrix.org/branding/) and does not imply endorsement or affiliation.
+
 ### Menu Items Configurations
 
 Menu Items are optional. To use them you will need to set all the following required parameters for each icon.

@@ -4,7 +4,11 @@
     {{ if .icon }}
       <li>
         <a href="{{ .url | safeURL }}" aria-label="{{ .name }}" {{ if .rel }}rel="{{ .rel }}"{{ end }} {{ if .target }}target="{{ .target }}"{{ end }} {{ if .type }}type="{{ .type }}"{{ end }}>
-          <i class="{{ .icon }}" aria-hidden="true"></i>
+          {{ if findRE `(^|[[:space:]])fa-matrix-org([[:space:]]|$)` .icon }}
+            {{ partial "home/matrix-icon.html" .icon }}
+          {{ else }}
+            <i class="{{ .icon }}" aria-hidden="true"></i>
+          {{ end }}
         </a>
       </li>
     {{ else }}
