@@ -47,6 +47,12 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 
 This is a [internal link](/posts/emoji-support) to another page. [This one](https://www.gohugo.io) points to a external page nad will be open in a new tag.
 
+## Images
+
+Hugo's built-in `figure` shortcode renders an image with a caption and an optional title:
+
+{{< figure src="/images/N90.jpg" alt="N90 sample image" title="Figure 1" caption="The figure shortcode adds a caption below the image." >}}
+
 ## Blockquotes
 
 The blockquote element represents content that is quoted from another source, optionally with a citation which must be within a `footer` or `cite` element, and optionally with in-line changes such as annotations and abbreviations.
