@@ -59,6 +59,10 @@
       -webkit-hyphens: auto;
       hyphens: auto;
     }
+
+    footer {
+      clear: both;
+    }
   }
 
   .post {
@@ -104,6 +108,32 @@
   figure {
     margin: 0;
     padding: 0;
+
+    &.left {
+      float: left;
+      max-width: 50%;
+      margin: 0 2rem 2rem 0;
+    }
+
+    &.right {
+      float: right;
+      max-width: 50%;
+      margin: 0 0 2rem 2rem;
+    }
+
+    &.center {
+      text-align: center;
+      margin: 0 auto 2rem auto;
+    }
+
+    @media only screen and (max-width: 768px) {
+      &.left,
+      &.right {
+        float: none;
+        max-width: 100%;
+        margin: 0 auto 2rem auto;
+      }
+    }
   }
 
   figcaption p {
