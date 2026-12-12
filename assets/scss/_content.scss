@@ -26,9 +26,9 @@
 
   article {
     a:where(.external-link):not(:has(img)):after {
-      @extend %fa-icon;
-      @extend .fa-solid;
-      content: fa-content($fa-var-external-link);
+      @include fa-m.fa-icon();
+      font: var(--fa-font-solid);
+      content: fa-f.fa-content(fa-v.$var-external-link);
       padding-left: 0.5em;
       font-size: 0.75em;
       display: inline;
