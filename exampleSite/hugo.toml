@@ -115,6 +115,18 @@ customRemoteJS = []
 # [params.onedollarstats]
 # id = "data-site-id"
 
+# If you want to use A7s.ai (https://a7s.ai/) for analytics, add this section
+# [params.a7s]
+# siteKey = "your-site-key"
+# urlPrivacy = "standard" # Optional: "standard" (default) or "strict"
+# scriptURL = "https://a7s.ai/js/a7s-privacy.js" # Optional: override for a first-party proxy
+# apiURL = "/api/event" # Optional: first-party proxy event endpoint (data-api)
+# cookieless = false
+# outboundLinks = false
+# fileDownloads = false
+# scrollDepth = false
+# hashRouting = false
+
 # If you want to implement a Content-Security-Policy, add this section
 # [params.csp]
 # childsrc = ["'self'"]
