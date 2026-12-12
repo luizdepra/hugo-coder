@@ -1,0 +1,21 @@
+{{- $id := printf "tooltip-%d" .Ordinal -}}
+{{- $text := "" -}}
+{{- $tip := "" -}}
+{{- $pos := "top" -}}
+{{- if .IsNamedParams -}}
+  {{- $text = .Get "text" -}}
+  {{- $tip = .Get "tip" | default "" -}}
+  {{- $pos = .Get "position" | default "top" -}}
+{{- else -}}
+  {{- $text = .Get 0 -}}
+  {{- $tip = .Get 1 | default "" -}}
+  {{- $pos = .Get 2 | default "top" -}}
+{{- end -}}
+{{- $tip = $tip | .Page.RenderString | chomp -}}
+{{- if not (in (slice "top" "bottom") $pos) -}}
+  {{- $pos = "top" -}}
+{{- end -}}
+<span class="tooltip tooltip-{{ $pos }}" tabindex="0" aria-describedby="{{ $id }}">
+  <span class="tooltip-trigger">{{ $text }}</span>
+  <span class="tooltip-content" id="{{ $id }}" role="tooltip">{{ $tip }}</span>
+</span>{{- "" -}}
