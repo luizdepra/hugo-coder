@@ -4,6 +4,7 @@
 
 _in alphabetic order_
 
+-   [A7s.ai (A7s Analytics)](https://a7s.ai/) - [documentation](/docs/analytics/a7s.md)
 -   [Application Insights](https://azure.com/) - [documentation](/docs/analytics/applicationinsights.md)
 -   [Baidu Analytics](https://tongji.baidu.com/) - [documentation](/docs/analytics/baidu.md)
 -   [Clicky](https://clicky.com/) - [documentation](/docs/analytics/clicky.md)

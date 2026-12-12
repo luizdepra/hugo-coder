@@ -137,6 +137,10 @@
   {{- partial "analytics/clicky" . -}}
   {{ end }}
 
+  {{ if and .Site.Params.a7s .Site.Params.a7s.siteKey }}
+  {{- partial "analytics/a7s" . -}}
+  {{ end }}
+
   {{- partial "body/extensions" . -}}
 </body>
 

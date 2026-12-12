@@ -1,0 +1,27 @@
+{{- with .Site.Params.a7s -}}
+<script
+  defer
+  data-site="{{ .siteKey }}"
+  data-url-privacy="{{ .urlPrivacy | default "standard" }}"
+  referrerpolicy="no-referrer"
+  {{- with .apiURL }}
+  data-api="{{ . }}"
+  {{- end }}
+  {{- if .cookieless }}
+  data-cookieless
+  {{- end }}
+  {{- if .outboundLinks }}
+  data-outbound-links
+  {{- end }}
+  {{- if .fileDownloads }}
+  data-file-downloads
+  {{- end }}
+  {{- if .scrollDepth }}
+  data-scroll-depth
+  {{- end }}
+  {{- if .hashRouting }}
+  data-hash-routing
+  {{- end }}
+  src="{{ .scriptURL | default "https://a7s.ai/js/a7s-privacy.js" }}"
+></script>
+{{- end -}}
