@@ -1,3 +1,8 @@
+@use "font-awesome/variables" as fa-v with (
+  $font-path: "../fonts"
+);
+@use "font-awesome/functions" as fa-f;
+@use "font-awesome/mixins" as fa-m;
 @import "css/normalize";
 @import "variables";
 @import "font-awesome/fontawesome";
@@ -16,3 +21,7 @@
 @import "float";
 @import "mastodon";
 @import "syntax";
+
+:root {
+  --fa-width: auto;
+}
