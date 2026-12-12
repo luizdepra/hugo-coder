@@ -1,0 +1,28 @@
+@mixin tooltip_dark {
+  .tooltip {
+    .tooltip-content {
+      background-color: $alt-bg-color-dark;
+      color: $fg-color-dark;
+      border-color: $lighter-alt-bg-color-dark;
+      box-shadow: 0 0.4rem 1.4rem rgba(0, 0, 0, 0.45);
+    }
+
+    &.tooltip-top .tooltip-content::after {
+      border-color: $alt-bg-color-dark transparent transparent transparent;
+    }
+
+    &.tooltip-bottom .tooltip-content::after {
+      border-color: transparent transparent $alt-bg-color-dark transparent;
+    }
+  }
+}
+
+body.colorscheme-dark {
+  @include tooltip_dark();
+}
+
+body.colorscheme-auto {
+  @media (prefers-color-scheme: dark) {
+    @include tooltip_dark();
+  }
+}

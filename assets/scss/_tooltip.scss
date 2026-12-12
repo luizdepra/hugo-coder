@@ -1,0 +1,109 @@
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+
+  .tooltip-trigger {
+    border-bottom: 1px dotted currentColor;
+  }
+
+  .tooltip-content {
+    position: absolute;
+    left: 50%;
+    width: max-content;
+    max-width: 28rem;
+    padding: 0.7rem 1rem;
+    border-radius: 0.5rem;
+    background-color: $fg-color;
+    color: $bg-color;
+    border: 1px solid $darker-alt-bg-color;
+    box-shadow: 0 0.4rem 1.4rem rgba(0, 0, 0, 0.2);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: start;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 1000;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-style: solid;
+    }
+
+    a {
+      color: $link-color-dark;
+      text-decoration: underline;
+    }
+
+    code {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: inherit;
+    }
+  }
+
+  &.tooltip-top .tooltip-content {
+    bottom: calc(100% + 1rem);
+    transform: translateX(-50%) translateY(0.4rem);
+
+    &::after {
+      top: 100%;
+      border-width: 0.6rem 0.6rem 0 0.6rem;
+      border-color: $fg-color transparent transparent transparent;
+    }
+  }
+
+  &.tooltip-bottom .tooltip-content {
+    top: calc(100% + 1rem);
+    transform: translateX(-50%) translateY(-0.4rem);
+
+    &::after {
+      bottom: 100%;
+      border-width: 0 0.6rem 0.6rem 0.6rem;
+      border-color: transparent transparent $fg-color transparent;
+    }
+  }
+
+  &:hover .tooltip-content,
+  &:focus .tooltip-content,
+  &:focus-within .tooltip-content {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .tooltip {
+    .tooltip-content {
+      left: 0;
+      max-width: 80vw;
+
+      &::after {
+        left: 1.6rem;
+        transform: none;
+      }
+    }
+
+    &.tooltip-top .tooltip-content {
+      transform: translateX(0) translateY(0.4rem);
+    }
+
+    &.tooltip-bottom .tooltip-content {
+      transform: translateX(0) translateY(-0.4rem);
+    }
+
+    &:hover .tooltip-content,
+    &:focus .tooltip-content,
+    &:focus-within .tooltip-content {
+      transform: translateX(0) translateY(0);
+    }
+  }
+}

@@ -50,3 +50,9 @@ Este é o último aviso!
 {{< notice error >}}
 Há um erro no seu código.
 {{< /notice >}}
+
+## Shortcode Tooltip
+
+Passe o mouse ou foque em {{< tooltip "tooltip inline" "Um balão de texto em HTML e CSS puro, sem JavaScript." >}} para ver a nota flutuante.
+
+Você também pode posicioná-lo {{< tooltip text="abaixo do texto" tip="Use `position=\"bottom\"` para abrir para baixo." position="bottom" >}} ou incluir {{< tooltip "Markdown rico" "Suporta **negrito**, *itálico* e `código inline`." >}}.
