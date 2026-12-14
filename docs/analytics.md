@@ -13,6 +13,7 @@ _in alphabetic order_
 -   [Google Tag Manager](https://developers.google.com/tag-manager) - [documentation](/docs/analytics/googletagmanager.md)
 -   [Fathom Analytics](https://usefathom.com/) - [documentation](/docs/analytics/fathom.md)
 -   [Goat Counter](https://www.goatcounter.com/) - [documentation](/docs/analytics/goatcounter.md)
+-   [Lomen](https://lomenanalytics.com/) - [documentation](/docs/analytics/lomen.md)
 -   [Matomo](https://matomo.org/) - [documentation](/docs/analytics/matomo.md)
 -   [Micro Analytics](https://microanalytics.io/) - [documentation](/docs/analytics/microanalytics.md)
 -   [One Dollars Stats](https://onedollarstats.com/analytics) - [documentation](/docs/analytics/onedollarstats.md)

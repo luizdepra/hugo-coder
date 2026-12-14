@@ -97,6 +97,10 @@
   {{- partial "analytics/wideangle" . -}}
   {{ end }}
 
+  {{ if and .Site.Params.lomen .Site.Params.lomen.siteID }}
+  {{- partial "analytics/lomen" . -}}
+  {{ end }}
+
   {{ if and .Site.Params.matomo .Site.Params.matomo.serverURL }}
   {{- partial "analytics/matomo" . -}}
   {{ end }}
