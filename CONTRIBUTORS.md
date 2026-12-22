@@ -155,3 +155,4 @@
 -   [William Floyd](https://w-floyd.com)
 -   [Tiago Carrondo](https://carrondo.pt)
     [Luke Wassink](https://github.com/lukewassink)
+-   [jssrom](https://github.com/jssrom)

@@ -1,24 +1,28 @@
 [categories]
 one = "فئة"
-other = "categories"
+other = "الفئات"
 
 [tags]
 one = "وَسم"
-other = "tags"
+other = "الوسوم"
 
 [series]
 one = "سلسلة"
-other = "series"
+other = "السلاسل"
 
 [authors]
 one = "الكاتب"
-other = "authors"
+other = "الكُتّاب"
 
 [posts]
 other = "المنشورات"
 
 [reading_time]
-other = "تستغرق {{ .Count }} د"
+one = "قراءة في دقيقة واحدة"
+two = "قراءة في دقيقتين"
+few = "قراءة في {{ .Count }} دقائق"
+many = "قراءة في {{ .Count }} دقيقة"
+other = "قراءة في {{ .Count }} دقيقة"
 
 [page_not_found]
 other = "الصفحة غير موجودة"
@@ -27,10 +31,10 @@ other = "الصفحة غير موجودة"
 other = "هذه الصفحة غير موجودة"
 
 [head_back]
-other = "بإمكانك العودة إلى <a href=\"{{ . }}\">homepage</a>."
+other = "بإمكانك العودة إلى <a href=\"{{ . }}\">الصفحة الرئيسية</a>."
 
 [licensed_under]
-other = "Licensed under"
+other = "مرخّص بموجب"
 
 [powered_by]
 other = "بواسطة"
@@ -39,25 +43,28 @@ other = "بواسطة"
 other = "انظر أيضاً"
 
 [note]
-other = "note"
+other = "ملاحظة"
 
 [tip]
-other = "tip"
+other = "نصيحة"
 
 [example]
-other = "example"
+other = "مثال"
 
 [question]
-other = "question"
+other = "سؤال"
 
 [info]
-other = "info"
+other = "معلومة"
 
 [warning]
-other = "warning"
+other = "تحذير"
 
 [error]
-other = "error"
+other = "خطأ"
 
 [link_to_heading]
-other = "Link to heading"
+other = "رابط إلى العنوان"
+
+[entry_toc]
+other = "جدول المحتويات"
