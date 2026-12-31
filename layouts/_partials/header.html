@@ -14,14 +14,22 @@
         {{ $currentPage := . }}
         {{ with .Site.Menus.main}}
           {{ range . }}
-            {{ if $currentPage.IsMenuCurrent .Menu . }}
-            <li class="navigation-item active" aria-current="page">
-            {{ else if $currentPage.HasMenuCurrent .Menu . }}
-            <li class="navigation-item ancestor" aria-current="true">
-            {{ else }}
-            <li class="navigation-item">
+            {{ $href := index (apply (slice .URL) (.Params.urlFunc | default "relLangURL") ".") 0 }}
+            {{ $active := $currentPage.IsMenuCurrent .Menu . }}
+            {{ $ancestor := $currentPage.HasMenuCurrent .Menu . }}
+            {{ if and (not $active) (not $ancestor) (strings.HasPrefix $href "/") (not (strings.HasPrefix $href "//")) (not (strings.Contains $href "?")) (not (strings.Contains $href "#")) }}
+              {{ $menuPath := path.Clean $href }}
+              {{ $active = eq $menuPath (path.Clean $currentPage.RelPermalink) }}
+              {{ if not $active }}
+                {{ range $currentPage.Ancestors }}
+                  {{ if and (not .IsHome) (eq $menuPath (path.Clean .RelPermalink)) }}
+                    {{ $ancestor = true }}
+                  {{ end }}
+                {{ end }}
+              {{ end }}
             {{ end }}
-              <a class="navigation-link {{ .Params.class }}" href="{{ index (apply (slice .URL) (.Params.urlFunc | default "relLangURL") ".") 0 }}">
+            <li class="navigation-item{{ if $active }} active{{ else if $ancestor }} ancestor{{ end }}">
+              <a class="navigation-link {{ .Params.class }}" href="{{ $href }}"{{ if $active }} aria-current="page"{{ else if $ancestor }} aria-current="true"{{ end }}>
                 {{ .Name }}
 	            </a>
             </li>
